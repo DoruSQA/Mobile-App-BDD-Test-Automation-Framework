@@ -1,4 +1,3 @@
-
 name: Mobile App Tests
 
 on:
@@ -21,9 +20,6 @@ jobs:
   mobile-tests:
     name: Android Mobile Tests
     runs-on: ubuntu-latest
-
-    env:
-      ANDROID_I_WANT_MY_TCG: "yes"
 
     steps:
       - name: Checkout repository
@@ -67,6 +63,23 @@ jobs:
               ;;
           esac
 
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Verify KVM availability
+        run: |
+          if [ ! -e /dev/kvm ]; then
+            echo "::error::KVM is not available on this GitHub runner."
+            echo "Hardware-accelerated Android emulation requires a compatible runner."
+            exit 1
+          fi
+
+          ls -la /dev/kvm
+          echo "KVM is available."
+
       - name: Run Android Mobile Tests
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -76,7 +89,9 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-linux-hw-accel: false
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: |
             echo "Starting WebdriverIO mobile tests..."
