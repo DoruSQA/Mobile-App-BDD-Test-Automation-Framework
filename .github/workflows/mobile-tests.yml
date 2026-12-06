@@ -1,0 +1,98 @@
+
+name: Mobile App Tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      testSuite:
+        description: 'Select the test module to execute'
+        required: true
+        default: All
+        type: choice
+        options:
+          - All
+          - Authentication
+          - ShoppingCart
+          - Checkout
+          - ProductCatalog
+          - Purchase
+
+jobs:
+  mobile-tests:
+    name: Android Mobile Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+
+      - name: Install project dependencies
+        run: npm ci
+
+      - name: Install Appium
+        run: |
+          npm install --global appium@3
+          appium driver install uiautomator2
+
+      - name: Validate selected test suite
+        env:
+          TEST_SUITE: ${{ inputs.testSuite }}
+        run: |
+          case "$TEST_SUITE" in
+            All|Authentication)
+              echo "Selected test suite: $TEST_SUITE"
+              ;;
+            ShoppingCart|Checkout|ProductCatalog|Purchase)
+              echo "::error::The $TEST_SUITE test suite has not been implemented yet."
+              exit 1
+              ;;
+            *)
+              echo "::error::Unknown test suite: $TEST_SUITE"
+              exit 1
+              ;;
+          esac
+
+      - name: Run Android Mobile Tests
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          TEST_SUITE: ${{ inputs.testSuite }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            echo "Starting WebdriverIO mobile tests..."
+            echo "Selected test suite: $TEST_SUITE"
+
+            if [ "$TEST_SUITE" = "All" ]; then
+              npx wdio run ./config/wdio.github.conf.js
+            else
+              npx wdio run ./config/wdio.github.conf.js \
+                --cucumberOpts.tags "@$TEST_SUITE"
+            fi
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-test-reports-${{ inputs.testSuite }}
+          path: |
+            reports/cucumber-json/
+            reports/cucumber-html/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,21 @@
+
+# Dependencies
+node_modules/
+
+# Test reports
+reports/
+
+# Logs
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db

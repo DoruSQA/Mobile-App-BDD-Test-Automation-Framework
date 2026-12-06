@@ -1,0 +1,35 @@
+
+{
+  "name": "project-16-mobileappbdd",
+  "version": "1.0.0",
+  "description": "BDD mobile application automation framework using WebdriverIO, Cucumber and Appium",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run test:local",
+    "test:local": "node scripts/run-local.js",
+    "test:wdio-local": "wdio run ./config/wdio.local.conf.js",
+    "test:browserstack": "wdio run ./config/wdio.browserstack.conf.js"
+  },
+  "keywords": [
+    "qa",
+    "test-automation",
+    "mobile-testing",
+    "webdriverio",
+    "appium",
+    "cucumber",
+    "bdd",
+    "browserstack"
+  ],
+  "author": "DoruSQA",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@wdio/appium-service": "^10.2.0",
+    "@wdio/cli": "^10.2.0",
+    "@wdio/cucumber-framework": "^10.2.0",
+    "@wdio/cucumberjs-json-reporter": "^10.2.0",
+    "@wdio/local-runner": "^10.2.0",
+    "@wdio/spec-reporter": "^10.2.0",
+    "multiple-cucumber-html-reporter": "^4.7.1"
+  }
+}
