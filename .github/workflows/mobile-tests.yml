@@ -1,10 +1,10 @@
-name: Mobile App Tests
+name: Android Mobile Tests
 
 on:
   workflow_dispatch:
     inputs:
       testSuite:
-        description: 'Select the test module to execute'
+        description: 'Select the test suite to execute'
         required: true
         default: All
         type: choice
@@ -21,6 +21,9 @@ jobs:
     name: Android Mobile Tests
     runs-on: ubuntu-latest
 
+    env:
+      TEST_SUITE: ${{ inputs.testSuite }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,16 +31,10 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '22.23.4'
           cache: npm
 
-      - name: Set up Java
-        uses: actions/setup-java@v5
-        with:
-          java-version: '17'
-          distribution: temurin
-
-      - name: Install project dependencies
+      - name: Install dependencies
         run: npm ci
 
       - name: Install Appium
@@ -45,54 +42,15 @@ jobs:
           npm install --global appium@3
           appium driver install uiautomator2
 
-      - name: Validate selected test suite
-        env:
-          TEST_SUITE: ${{ inputs.testSuite }}
-        run: |
-          case "$TEST_SUITE" in
-            All|Authentication)
-              echo "Selected test suite: $TEST_SUITE"
-              ;;
-            ShoppingCart|Checkout|ProductCatalog|Purchase)
-              echo "::error::The $TEST_SUITE test suite has not been implemented yet."
-              exit 1
-              ;;
-            *)
-              echo "::error::Unknown test suite: $TEST_SUITE"
-              exit 1
-              ;;
-          esac
-
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-
-      - name: Verify KVM availability
-        run: |
-          if [ ! -e /dev/kvm ]; then
-            echo "::error::KVM is not available on this GitHub runner."
-            echo "Hardware-accelerated Android emulation requires a compatible runner."
-            exit 1
-          fi
-
-          ls -la /dev/kvm
-          echo "KVM is available."
-
       - name: Run Android Mobile Tests
         uses: reactivecircus/android-emulator-runner@v2
-        env:
-          TEST_SUITE: ${{ inputs.testSuite }}
         with:
           api-level: 35
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          disable-linux-hw-accel: false
-          emulator-boot-timeout: 600
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot
           script: |
             echo "Starting WebdriverIO mobile tests..."
             echo "Selected test suite: $TEST_SUITE"
@@ -100,8 +58,7 @@ jobs:
             if [ "$TEST_SUITE" = "All" ]; then
               npx wdio run ./config/wdio.github.conf.js
             else
-              npx wdio run ./config/wdio.github.conf.js \
-                --cucumberOpts.tags "@$TEST_SUITE"
+              npx wdio run ./config/wdio.github.conf.js --cucumberOpts.tags "@$TEST_SUITE"
             fi
 
       - name: Upload Test Reports
@@ -110,7 +67,5 @@ jobs:
         with:
           name: mobile-test-reports-${{ inputs.testSuite }}
           path: |
-            reports/cucumber-json/
-            reports/cucumber-html/
+            reports/
           if-no-files-found: warn
-          retention-days: 14
