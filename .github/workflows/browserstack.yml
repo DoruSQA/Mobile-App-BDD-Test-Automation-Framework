@@ -1,0 +1,57 @@
+name: BrowserStack Mobile BDD Tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      testSuite:
+        description: 'Select the test suite to execute'
+        required: true
+        default: All
+        type: choice
+        options:
+          - All
+          - Authentication
+          - ShoppingCart
+          - Checkout
+          - ProductCatalog
+          - Purchase
+
+jobs:
+  browserstack-tests:
+    name: Run Mobile Tests on BrowserStack
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run selected test suite
+        run: |
+          if [ "${{ inputs.testSuite }}" = "All" ]; then
+            npm run test:browserstack
+          else
+            npx wdio run ./config/wdio.browserstack.conf.js --cucumberOpts.tags "@${{ inputs.testSuite }}"
+          fi
+        env:
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+          BROWSERSTACK_APP_ID: ${{ secrets.BROWSERSTACK_APP_ID }}
+
+      - name: Upload HTML test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-bdd-html-report
+          path: reports/cucumber-html/
+          if-no-files-found: warn
+          retention-days: 14
