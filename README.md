@@ -160,6 +160,7 @@ Console output is separate from the generated HTML reports.
 ![Console Output](docs/console-output.jpg)
 
 </details>
+
 ---
 
 ## Conclusion
