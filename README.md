@@ -134,7 +134,7 @@ Test execution reports are generated using the **Multiple Cucumber HTML Reporter
 
 <br>
 
-![Cucumber Report](docs/report-preview.jpg)
+![Cucumber Report](docs/report-preview.png)
 
 </details>
 
@@ -148,7 +148,7 @@ Console output is separate from the generated HTML reports.
 
 <br>
 
-![Console Output](docs/console-output.jpg)
+![Console Output](docs/logs-preview.jpg)
 
 </details>
 
