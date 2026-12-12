@@ -125,15 +125,6 @@ npm run test:android:browserstack -- --cucumberOpts.tags "@Authentication"
 npm run test:android:browserstack -- --cucumberOpts.tags "@Inventory"
 ```
 
-### 🏷️ Custom BrowserStack Build Name
-
-A custom build name can be provided through the `--bsBuildName` command-line argument to identify test executions in BrowserStack Test Observability.
-
-```bash
-# Run Smoke Tests with a custom build name
-npm run test:android:browserstack -- --cucumberOpts.tags "@Smoke" --bsBuildName="TE-01: Smoke Tests"
-```
-
 ---
 
 ## Reports and Execution Output
@@ -142,22 +133,16 @@ npm run test:android:browserstack -- --cucumberOpts.tags "@Smoke" --bsBuildName=
 
 Test execution reports are generated using the **Multiple Cucumber HTML Reporter** and saved in the `reports/` directory.
 
-The framework generates:
+The reports provide an overview of executed features and scenarios, including their execution status, individual steps, and failure details.
 
-- **Cucumber JSON Reports:** Raw test execution results used to generate HTML reports.
-- **HTML Reports:** Detailed execution reports containing feature and scenario results, individual step statuses, execution duration, and failure information.
+<details>
+<summary>📊 <strong>Report Preview</strong></summary>
 
-Reports are generated in timestamped folders to preserve previous test execution results.
+<br>
 
-**Report locations:**
+![Cucumber Report](docs/report-preview.jpg)
 
-```text
-reports/
-├── cucumber-json/
-└── cucumber-html/
-    └── <timestamp>_Mobile-App-BDD-Report/
-        └── index.html
-```
+</details>
 
 ### Execution Output
 
@@ -167,13 +152,19 @@ This output includes feature and scenario names, executed Gherkin steps, executi
 
 Console output is separate from the generated HTML reports.
 
+<details>
+<summary>📝 <strong>Console Output</strong></summary>
+
+<br>
+
+![Console Output](docs/console-output.jpg)
+
+</details>
 ---
 
 ## Conclusion
 
-The main focus of this project was to demonstrate a practical understanding of **Mobile Test Automation** and **Behavior-Driven Development (BDD)** concepts through Gherkin scenarios within a structured and configurable automation framework.
-
-The project also demonstrates mobile test execution across local Android emulators and cloud-based devices using BrowserStack, together with automated reporting and CI integration.
+The main focus of this project was to demonstrate a practical understanding of **Mobile Test Automation** using **WebdriverIO**, **Appium** and **Cucumber**, within a structured automation framework, covering local and cloud-based test execution, automated reporting, and CI integration.
 
 **Author:** [DoruSQA](https://github.com/DoruSQA) | [LinkedIn](https://www.linkedin.com/in/sava-doru/)
 
