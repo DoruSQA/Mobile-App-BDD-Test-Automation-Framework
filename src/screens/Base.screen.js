@@ -9,32 +9,6 @@ class BaseScreen {
     };
 
     // Screen Actions
-    async scrollToProduct(parentScrollContainer, mobileElement) {
-        const startTime = Date.now();
-
-        while (Date.now() - startTime < 9000) {
-
-            if (await mobileElement.isDisplayed()) {
-                return;
-            }
-
-            const canScrollMore = await driver.execute(
-                'mobile: scrollGesture',
-                {
-                    elementId: parentScrollContainer.elementId,
-                    direction: 'down',
-                    percent: 0.7
-                }
-            );
-
-            if (!canScrollMore) {
-                break;
-            }
-        }
-
-        throw new Error('Element not found in viewport');
-    }
-
     async clickMenuButton() {
         const menuButton = await $(this.BASE_LOCATORS.MENU_BUTTON);
 
