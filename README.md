@@ -25,7 +25,7 @@
 
 ## 📖 Overview
 
-This project is a **BDD-based Mobile Application Test Automation Framework** developed using JavaScript, WebdriverIO, Appium, Cucumber, and Node.js.
+This project is a **BDD-based Mobile Application Test Automation Framework** developed using **JavaScript**, **WebdriverIO**, **Appium**, **Cucumber** and **Node.js.**
 
 The framework automates mobile application workflows on Android devices, covering the following modules:
 
@@ -35,9 +35,7 @@ The framework automates mobile application workflows on Android devices, coverin
 - Checkout
 - Purchase Workflows
 
-Both **positive and negative testing scenarios** are covered, including functional validations, input constraints, sorting, product selection, cart operations, and end-to-end user journeys.
-
-**Application Under Test:** Sauce Labs Mobile Sample App
+**Application Under Test:** [Sauce Labs My Demo App (React Native)](https://github.com/saucelabs/my-demo-app-rn/releases/tag/v1.3.0)
 
 **Execution Environments:**
 - Local Android Emulator
@@ -52,14 +50,10 @@ Both **positive and negative testing scenarios** are covered, including function
 | JavaScript (ES2022+) | Programming language |
 | Node.js | JavaScript runtime environment |
 | WebdriverIO | Mobile automation framework and WebDriver client |
-| Appium | Mobile automation server |
-| UiAutomator2 | Android automation driver |
 | Cucumber | BDD implementation using Gherkin scenarios and Step Definitions |
 | npm | Dependency management and script execution |
 | Multiple Cucumber HTML Reporter | HTML test execution reports |
 | GitHub Actions | Continuous Integration (CI) |
-| BrowserStack | Cloud-based mobile device testing |
-| BrowserStack Test Observability | Test execution monitoring and visibility |
 
 ---
 
@@ -67,17 +61,12 @@ Both **positive and negative testing scenarios** are covered, including function
 
 - **Behavior-Driven Development (BDD):** Human-readable test scenarios written in Gherkin using `Given`, `When`, and `Then`.
 - **Screen Object Model:** Separation of screen-specific locators and interactions from test scenarios and Step Definitions.
-- **Reusable Step Definitions:** Shared step implementations across multiple feature files to reduce code duplication.
-- **Android UI Automation:** Automated interaction with native mobile application elements using Appium and UiAutomator2.
+- **Test Reporting:** Timestamped HTML reports generated after test execution.
+- **Console Output:** Structured test execution output directly in the terminal.
+- Test execution control through **npm** scripts and **CLI parameters.**
+- **GitHub Actions CI:** Workflow-based test execution with configurable test suite selection.
 - **Local Device Execution:** Support for running automated tests on a locally configured Android emulator.
 - **BrowserStack Execution:** Remote test execution on cloud-based Android devices.
-- **Tag-Based Execution:** Selective test execution using Cucumber tags such as `@Smoke`, `@Regression`, and module-specific tags.
-- **Reusable Utilities:** Shared helper methods for common mobile interactions and test operations.
-- **Test Reporting:** Timestamped HTML reports generated after test execution.
-- **Execution Metadata:** Reports include device and platform information.
-- **Console Output:** Structured test execution output directly in the terminal.
-- **GitHub Actions CI:** Workflow-based test execution with configurable test suite selection.
-- **BrowserStack Test Observability:** Centralized visibility into cloud test execution results.
 
 ---
 
@@ -100,12 +89,30 @@ The framework is organized into dedicated components, each with a clear responsi
 
 ## Test Execution
 
-### Run Tests Locally
+### Run Tests Locally on Android Emulator
+
+Before you run the commands make sure you have **Android emulator** and **Appium server** properly configured and running.
 
 ```bash
 # Run all tests on the local Android emulator
 npm run test:android:local
 ```
+Run **specific test suite** via Cucumber tags locally
+
+```bash
+# Run Smoke Tests 
+npm run test:android:local -- --cucumberOpts.tags "@Smoke"
+```
+```bash
+# Run Cart Tests 
+npm run test:android:local -- --cucumberOpts.tags "@Cart"
+```
+
+```bash
+# Run Cart Tests 
+npm run test:android:local -- --cucumberOpts.tags "@TC_LOGIN_001"
+```
+
 
 ### Run Tests on BrowserStack
 
@@ -113,25 +120,16 @@ npm run test:android:local
 # Run all tests on BrowserStack
 npm run test:android:browserstack
 ```
-
-### Run Specific Test Suites
-
-Cucumber tags can be used to execute selected scenarios or modules.
+Run **specific test suite** via Cucumber tags remotly
 
 ```bash
 # Run Smoke Tests
 npm run test:android:browserstack -- --cucumberOpts.tags "@Smoke"
 
-# Run Regression Tests
-npm run test:android:browserstack -- --cucumberOpts.tags "@Regression"
-
 # Run Authentication Tests
 npm run test:android:browserstack -- --cucumberOpts.tags "@Authentication"
 
 # Run Shopping Cart Tests
-npm run test:android:browserstack -- --cucumberOpts.tags "@Cart"
-
-# Run Product Catalog Tests
 npm run test:android:browserstack -- --cucumberOpts.tags "@Inventory"
 ```
 
