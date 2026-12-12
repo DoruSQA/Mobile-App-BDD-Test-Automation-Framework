@@ -1,3 +1,4 @@
+
 name: BrowserStack Mobile BDD Tests
 
 on:
@@ -40,7 +41,7 @@ jobs:
           if [ "${{ inputs.testSuite }}" = "All" ]; then
             npm run test:browserstack
           else
-            npx wdio run ./config/wdio.browserstack.conf.js --cucumberOpts.tags "@${{ inputs.testSuite }}"
+            npx wdio run ./src/config/wdio.browserstack.conf.js --cucumberOpts.tags "@${{ inputs.testSuite }}"
           fi
         env:
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}

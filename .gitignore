@@ -7,6 +7,7 @@ reports/
 
 # Logs
 *.log
+.logs
 
 # Environment variables and secrets
 .env

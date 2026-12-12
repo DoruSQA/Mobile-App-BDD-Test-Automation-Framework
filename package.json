@@ -1,27 +1,19 @@
 {
   "name": "project-16-mobileappbdd",
-  "version": "1.0.0",
-  "description": "BDD mobile application automation framework using WebdriverIO, Cucumber and Appium",
-  "main": "index.js",
+  "version": "1.0",
   "scripts": {
-    "test": "npm run test:local",
-    "test:local": "node scripts/run-local.js",
-    "test:wdio-local": "wdio run ./config/wdio.local.conf.js",
-    "test:browserstack": "wdio run ./config/wdio.browserstack.conf.js"
+    "test:android:local": "wdio run ./src/config/wdio.local.conf.js",
+    "test:android:local:login": "wdio run ./src/config/wdio.local.conf.js --cucumberOpts.tags @Login",
+    "test:android:local:inventory": "wdio run ./src/config/wdio.local.conf.js --cucumberOpts.tags @Inventory",
+    "test:android:local:cart": "wdio run ./src/config/wdio.local.conf.js --cucumberOpts.tags @Cart",
+    "test:android:local:checkout": "wdio run ./src/config/wdio.local.conf.js --cucumberOpts.tags @Checkout",
+    "test:android:local:e2e": "wdio run ./src/config/wdio.local.conf.js --cucumberOpts.tags @E2E",
+    "test:android:local:smoke": "wdio run ./src/config/wdio.local.conf.js --cucumberOpts.tags @Smoke",
+    "test:android:local:regression": "wdio run ./src/config/wdio.local.conf.js --cucumberOpts.tags @Regression",
+    "test:android:browserstack": "wdio run ./src/config/wdio.browserstack.conf.js",
+    "test:android:browserstack:login": "wdio run ./src/config/wdio.browserstack.conf.js --cucumberOpts.tags @Login",
+    "test:android:browserstack:smoke": "wdio run ./src/config/wdio.browserstack.conf.js --cucumberOpts.tags @Smoke"
   },
-  "keywords": [
-    "qa",
-    "test-automation",
-    "mobile-testing",
-    "webdriverio",
-    "appium",
-    "cucumber",
-    "bdd",
-    "browserstack"
-  ],
-  "author": "DoruSQA",
-  "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
     "@wdio/appium-service": "^10.2.0",
     "@wdio/browserstack-service": "^10.0.2",
