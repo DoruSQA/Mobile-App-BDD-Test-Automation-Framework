@@ -37,10 +37,6 @@ The framework automates mobile application workflows on Android devices, coverin
 
 **Application Under Test:** [Sauce Labs My Demo App (React Native)](https://github.com/saucelabs/my-demo-app-rn/releases/tag/v1.3.0)
 
-**Execution Environments:**
-- Local Android Emulator
-- BrowserStack Real Device Cloud
-
 ---
 
 ## 🛠️ Tech Stack
