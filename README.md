@@ -89,55 +89,48 @@ The framework is organized into dedicated components, each with a clear responsi
 
 ## Test Execution
 
-### Run Tests Locally on Android Emulator
+### 📱 Local Execution – Android Emulator
 
-Before you run the commands make sure you have **Android emulator** and **Appium server** properly configured and running.
+Make sure the **Android Emulator** and **Appium Server** are properly configured and running before executing the tests.
 
 ```bash
-# Run all tests on the local Android emulator
+# Run all tests
 npm run test:android:local
-```
-Run **specific test suite** via Cucumber tags locally
 
-```bash
-# Run Smoke Tests 
+# Run Smoke Tests
 npm run test:android:local -- --cucumberOpts.tags "@Smoke"
-```
-```bash
-# Run Cart Tests 
-npm run test:android:local -- --cucumberOpts.tags "@Cart"
-```
 
-```bash
-# Run Cart Tests 
+# Run Shopping Cart Tests
+npm run test:android:local -- --cucumberOpts.tags "@Cart"
+
+# Run a specific test case
 npm run test:android:local -- --cucumberOpts.tags "@TC_LOGIN_001"
 ```
 
+### ☁️ Remote Execution – BrowserStack
 
-### Run Tests on BrowserStack
+Run tests on a real Android device hosted by BrowserStack.
 
 ```bash
-# Run all tests on BrowserStack
+# Run all tests
 npm run test:android:browserstack
-```
-Run **specific test suite** via Cucumber tags remotly
 
-```bash
 # Run Smoke Tests
 npm run test:android:browserstack -- --cucumberOpts.tags "@Smoke"
 
 # Run Authentication Tests
 npm run test:android:browserstack -- --cucumberOpts.tags "@Authentication"
 
-# Run Shopping Cart Tests
+# Run Product Catalog Tests
 npm run test:android:browserstack -- --cucumberOpts.tags "@Inventory"
 ```
 
-### Custom BrowserStack Build Name
+### 🏷️ Custom BrowserStack Build Name
 
-BrowserStack build names can be customized through a command-line argument.
+A custom build name can be provided through the `--bsBuildName` command-line argument to identify test executions in BrowserStack Test Observability.
 
 ```bash
+# Run Smoke Tests with a custom build name
 npm run test:android:browserstack -- --cucumberOpts.tags "@Smoke" --bsBuildName="TE-01: Smoke Tests"
 ```
 
