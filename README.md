@@ -133,8 +133,6 @@ npm run test:android:browserstack -- --cucumberOpts.tags "@Inventory"
 
 Test execution reports are generated using the **Multiple Cucumber HTML Reporter** and saved in the `reports/` directory.
 
-The reports provide an overview of executed features and scenarios, including their execution status, individual steps, and failure details.
-
 <details>
 <summary>📊 <strong>Report Preview</strong></summary>
 
@@ -147,9 +145,6 @@ The reports provide an overview of executed features and scenarios, including th
 ### Execution Output
 
 WebdriverIO and Cucumber provide detailed execution output directly in the terminal.
-
-This output includes feature and scenario names, executed Gherkin steps, execution status, and failure information, helping identify and investigate unsuccessful test scenarios.
-
 Console output is separate from the generated HTML reports.
 
 <details>
