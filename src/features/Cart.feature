@@ -34,7 +34,7 @@ Feature: Shopping Cart
     And the user is on the inventory page
 
   @Smoke @Regression @TC_CART_001
-  Scenario: TC_CART_001: Add one product to the shopping cart
+  Scenario: Add one product to the shopping cart
     When the user adds the "Sauce Labs Backpack" to the cart
     Then the cart badge should display "1"
     When the user opens the shopping cart
@@ -43,7 +43,7 @@ Feature: Shopping Cart
     And the product price should be "$29.99"
 
   @Regression @TC_CART_002
-  Scenario: TC_CART_002: Add multiple products to the shopping cart
+  Scenario: Add multiple products to the shopping cart
     When the user adds the following products to the cart:
       | product                 |
       | Sauce Labs Backpack     |
@@ -61,7 +61,7 @@ Feature: Shopping Cart
       | Sauce Labs Bike Light | $9.99 |
 
   @Regression @TC_CART_003
-  Scenario: TC_CART_003: Remove product from the shopping cart
+  Scenario: Remove product from the shopping cart
     When the user adds the following products to the cart:
       | product                 |
       | Sauce Labs Backpack     |
