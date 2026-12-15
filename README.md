@@ -121,8 +121,7 @@ npm run test:android:browserstack -- --cucumberOpts.tags "@Authentication"
 npm run test:android:browserstack -- --cucumberOpts.tags "@Inventory"
 
 # Run test suite with a specific tag and custom build name
-npm run test:android:browserstack -- --cucumberOpts.tags "<tag>" --bsBuildName="<build_name>"
-e.g.: npm run test:android:browserstack -- --cucumberOpts.tags "@Smoke" --bsBuildName="TE-04: Smoke Tests"
+npm run test:android:browserstack -- --cucumberOpts.tags "@Smoke" --bsBuildName="TE-04: Smoke Tests"
 
 ```
 
