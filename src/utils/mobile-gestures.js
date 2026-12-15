@@ -40,7 +40,7 @@ class MobileGestures {
                 ]
             }
         ]);
-    }
+    } 
 
     // Swipe up
     static async swipeUp() {

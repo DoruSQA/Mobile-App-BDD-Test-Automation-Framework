@@ -46,7 +46,7 @@ class Utils {
                 direction: 'up',
                 percent
             });
-        }
+        } 
     }
 }
 
