@@ -9,7 +9,7 @@ on:
         default: Authentication
         type: choice
         options:
-          - Authentication
+          - Authentication 
           - Inventory
           - Checkout
           - Cart
