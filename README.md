@@ -120,7 +120,7 @@ npm run test:android:browserstack -- --cucumberOpts.tags "@Authentication"
 # Run Product Catalog Tests
 npm run test:android:browserstack -- --cucumberOpts.tags "@Inventory"
 
-# Run test suite with custom build name
+# Run test suite with custom build name 
 npm run test:android:browserstack -- --cucumberOpts.tags "@Smoke" --bsBuildName="TE-04: Smoke Tests"
 ```
 
