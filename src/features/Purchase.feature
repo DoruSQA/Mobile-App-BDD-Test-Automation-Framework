@@ -25,7 +25,7 @@ Feature: Purchase
     And the user is on the inventory page
 
   @Smoke @Regression @Purchase @TC_E2E_001
-  Scenario: Purchase one item with valid customer details
+  Scenario: TC_E2E_001: Purchase one item with valid customer details
     When the user adds the "Sauce Labs Backpack" to the cart
     And the user opens the shopping cart
     And the cart page heading should be displayed
@@ -44,7 +44,7 @@ Feature: Purchase
       | Your order has been dispatched, and will arrive just as fast as the pony can get there! |
 
   @Regression @Purchase @TC_E2E_002
-  Scenario: Purchase multiple items with valid customer details
+  Scenario: TC_E2E_002: Purchase multiple items with valid customer details
     When the user adds the following products to the cart:
       | product                 |
       | Sauce Labs Backpack     |

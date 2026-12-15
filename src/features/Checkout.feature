@@ -32,7 +32,7 @@ Feature: Checkout Information
     Then the checkout information page should be displayed
 
   @Regression @Checkout @TC_CHECKOUT_001
-  Scenario Outline: Checkout with an empty first name
+  Scenario Outline: TC_CHECKOUT_001: Checkout with an empty first name
     When the user submits checkout information with first name "" last name "Doe" and ZIP code "12345"
     Then the checkout information page should remain displayed
     And the checkout error message should indicate invalid details "<expectedMessage>"
@@ -42,7 +42,7 @@ Feature: Checkout Information
       | First Name is required |
 
   @Regression @Checkout @TC_CHECKOUT_002
-  Scenario Outline: Checkout with an empty last name
+  Scenario Outline: TC_CHECKOUT_002: Checkout with an empty last name
     When the user submits checkout information with first name "John" last name "" and ZIP code "12345"
     Then the checkout information page should remain displayed
     And the checkout error message should indicate that the last name is required "<expectedMessage>"
@@ -52,7 +52,7 @@ Feature: Checkout Information
       | Last Name is required |
 
   @Regression @Checkout @TC_CHECKOUT_003
-  Scenario Outline: Checkout with an empty ZIP code
+  Scenario Outline: TC_CHECKOUT_003: Checkout with an empty ZIP code
     When the user submits checkout information with first name "John" last name "Doe" and ZIP code ""
     Then the checkout information page should remain displayed
     And the checkout error message should indicate that the ZIP code is required "<expectedMessage>"
@@ -62,7 +62,7 @@ Feature: Checkout Information
       | Postal Code is required |
 
   @Regression @Checkout @TC_CHECKOUT_004
-  Scenario Outline: Checkout with a first name exceeding the maximum length
+  Scenario Outline: TC_CHECKOUT_004: Checkout with a first name exceeding the maximum length
     When the user submits checkout information with first name "ABCDEFGHIJKLMNOPQRSTU" last name "Doe" and ZIP code "12345"
     Then the checkout information page should remain displayed
     And the checkout error message should indicate that the first name is too long "<expectedMessage>"
@@ -72,7 +72,7 @@ Feature: Checkout Information
       | First Name must be at most 15 characters long |
 
   @Regression @Checkout @TC_CHECKOUT_005
-  Scenario Outline: Checkout with a last name exceeding the maximum length
+  Scenario Outline: TC_CHECKOUT_005: Checkout with a last name exceeding the maximum length
     When the user submits checkout information with first name "John" last name "ABCDEFGHIJKLMNOPQRSTU" and ZIP code "12345"
     Then the checkout information page should remain displayed
     And the checkout error message should indicate that the last name is too long "<expectedMessage>"
@@ -82,7 +82,7 @@ Feature: Checkout Information
       | Last Name must be at most 15 characters long |
 
   @Regression @Checkout @TC_CHECKOUT_006
-  Scenario Outline: Checkout with a ZIP code exceeding the maximum length
+  Scenario Outline: TC_CHECKOUT_006: Checkout with a ZIP code exceeding the maximum length
     When the user submits checkout information with first name "John" last name "Doe" and ZIP code "12345678"
     Then the checkout information page should remain displayed
     And the checkout error message should indicate that the ZIP code is too long "<expectedMessage>"

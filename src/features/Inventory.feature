@@ -37,28 +37,28 @@ Feature: Product Catalog
 
   # Product listing verification
   @Smoke @Regression @TC_CATALOG_001
-  Scenario: Verify product listing on the inventory page
+  Scenario: TC_CATALOG_001: Verify product listing on the inventory page
     Then the product catalog should contain at least one product
     And each product should have a visible name
     And each product should have a valid price
 
   # Product sorting verification
   @Regression @TC_CATALOG_002
-  Scenario: Sort products by name in ascending order
+  Scenario: TC_CATALOG_002: Sort products by name in ascending order
     When the user sorts products "asc" by name "Name (A to Z)"
     Then the products should be sorted by name in specified order
 
   @Regression @TC_CATALOG_003
-  Scenario: Sort products by name in descending order
+  Scenario: TC_CATALOG_003: Sort products by name in descending order
     When the user sorts products "desc" by name "Name (Z to A)"
     Then the products should be sorted by name in specified order
 
   @Regression @TC_CATALOG_004 @Smoke
-  Scenario: Sort products by price in ascending order
+  Scenario: TC_CATALOG_004: Sort products by price in ascending order
     When the user sorts products "asc" by price "Price (low to high)"
     Then the products should be sorted by price in specified order
 
   @Regression @TC_CATALOG_005
-  Scenario: Sort products by price in descending order
+  Scenario: TC_CATALOG_005: Sort products by price in descending order
     When the user sorts products "desc" by price "Price (high to low)"
     Then the products should be sorted by price in specified order
