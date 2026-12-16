@@ -105,7 +105,7 @@ npm run test:android:local -- --cucumberOpts.tags "@Cart"
 npm run test:android:local -- --cucumberOpts.tags "@TC_LOGIN_001"
 ```
 
-### ☁️ Remote Execution – BrowserStack
+### ☁️ Remote Execution – BrowserStack 
 
 Run tests on a real Android device hosted by BrowserStack.
 
