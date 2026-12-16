@@ -255,16 +255,6 @@ class MobileGestures {
         ]);
     }
 
-    // Scroll to top
-    static async scrollToTop() {
-        await this.swipeDown();
-    }
-
-    // Scroll to bottom
-    static async scrollToBottom() {
-        await this.swipeUp();
-    }
-
     // Rotate device
     static async rotate(orientation = 'LANDSCAPE') {
         await browser.setOrientation(orientation);
