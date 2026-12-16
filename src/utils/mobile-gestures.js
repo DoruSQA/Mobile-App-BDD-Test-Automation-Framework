@@ -81,7 +81,7 @@ class MobileGestures {
     ]);
 }
 
-    // Swipe left
+    // Swipe left 
     static async swipeLeft() {
         const { width, height } = await browser.getWindowSize();
 
