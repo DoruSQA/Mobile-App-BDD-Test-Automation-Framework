@@ -1,6 +1,6 @@
 const { After } = require('@cucumber/cucumber');
 
-const menuScreen = require('../../screens/Menu.screen');
+const menuScreen = require('../screens/Menu.screen');
 
 After({ tags: 'not @Login' }, async function () {
     await menuScreen.clickMenuButton();

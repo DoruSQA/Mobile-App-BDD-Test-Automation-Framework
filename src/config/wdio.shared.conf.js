@@ -19,7 +19,7 @@ module.exports = ({ deviceName, platformName, platformVersion }) => ({
     runner: 'local',
 
     specs: [
-        path.resolve(__dirname, '../features/**/*.feature')
+        path.resolve(__dirname, '../tests/features/**/*.feature')
     ],
 
     exclude: [],
@@ -100,11 +100,11 @@ module.exports = ({ deviceName, platformName, platformVersion }) => ({
         require: [
             path.resolve(
                 __dirname,
-                '../features/step-definitions/**/*.js'
+                '../tests/step-definitions/**/*.js'
             ),
             path.resolve(
                 __dirname,
-                '../features/support/**/*.js'
+                '../hooks/**/*.js'
             )
         ],
 
