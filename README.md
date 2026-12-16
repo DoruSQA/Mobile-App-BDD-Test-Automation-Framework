@@ -36,6 +36,7 @@ The framework automates mobile application workflows on Android devices, coverin
 - Purchase Workflows
 
 **Application Under Test:** [Sauce Labs My Demo App (React Native)](https://github.com/saucelabs/my-demo-app-rn/releases/tag/v1.3.0)
+
 A short <a href="https://dorusqa.github.io/assets/mobile-ui.mp4">▶️demo</a> of the project.
 
 ---
