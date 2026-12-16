@@ -1,5 +1,7 @@
 name: BrowserStack Mobile BDD - Tag Execution
 
+run-name: ${{ inputs.buildName }}
+
 on:
   workflow_dispatch:
     inputs:
