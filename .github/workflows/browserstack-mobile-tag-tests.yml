@@ -1,0 +1,88 @@
+name: BrowserStack Mobile BDD - Tag Execution
+
+on:
+  workflow_dispatch:
+    inputs:
+      tagType:
+        description: 'Select the tag type'
+        required: true
+        default: Smoke
+        type: choice
+        options:
+          - Smoke
+          - Regression
+          - Custom
+
+      customTag:
+        description: 'Enter a custom tag (e.g. @TC_LOGIN_001)'
+        required: false
+        type: string
+
+jobs:
+  browserstack-tests:
+    name: Run Mobile Tests by Tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Selected Tag
+        env:
+          TAG_TYPE: ${{ inputs.tagType }}
+          CUSTOM_TAG: ${{ inputs.customTag }}
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+          BROWSERSTACK_APP_ID: ${{ secrets.BROWSERSTACK_APP_ID }}
+
+        run: |
+          case "$TAG_TYPE" in
+            Smoke)
+              TAG_EXPRESSION="@Smoke"
+              ;;
+            Regression)
+              TAG_EXPRESSION="@Regression"
+              ;;
+            Custom)
+              if [[ -z "$CUSTOM_TAG" ]]; then
+                echo "Error: A custom tag is required."
+                exit 1
+              fi
+
+              if [[ ! "$CUSTOM_TAG" =~ ^@[A-Za-z0-9_]+$ ]]; then
+                echo "Error: Invalid tag format."
+                echo "Expected format: @TC_LOGIN_001"
+                exit 1
+              fi
+
+              TAG_EXPRESSION="$CUSTOM_TAG"
+              ;;
+            *)
+              echo "Error: Invalid tag type."
+              exit 1
+              ;;
+          esac
+
+          echo "Executing tests with tag: $TAG_EXPRESSION"
+
+          npm run test:android:browserstack -- \
+            --cucumberOpts.tags "$TAG_EXPRESSION"
+
+      - name: Upload HTML Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-bdd-tag-report-${{ github.run_number }}
+          path: reports/cucumber-html/
+          if-no-files-found: warn
+          retention-days: 14
