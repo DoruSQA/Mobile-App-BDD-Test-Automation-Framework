@@ -76,7 +76,7 @@ jobs:
           echo "Executing tests with tag: $TAG_EXPRESSION"
 
           npm run test:android:browserstack -- \
-            --cucumberOpts.tagExpression="$TAG_EXPRESSION"
+            --cucumberOpts.tags="$TAG_EXPRESSION"
 
       - name: Upload HTML Test Report
         if: always()
