@@ -18,6 +18,12 @@ on:
         required: false
         type: string
 
+      buildName:
+        description: 'Enter the BrowserStack build name'
+        required: true
+        default: 'Mobile App BDD - Test Execution'
+        type: string
+
 jobs:
   browserstack-tests:
     name: Run Mobile Tests by Tag
@@ -41,6 +47,7 @@ jobs:
         env:
           TAG_TYPE: ${{ inputs.tagType }}
           CUSTOM_TAG: ${{ inputs.customTag }}
+          BS_BUILD_NAME: ${{ inputs.buildName }}
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
           BROWSERSTACK_APP_ID: ${{ secrets.BROWSERSTACK_APP_ID }}
@@ -73,10 +80,17 @@ jobs:
               ;;
           esac
 
+          if [[ -z "$BS_BUILD_NAME" ]]; then
+            echo "Error: BrowserStack build name is required."
+            exit 1
+          fi
+
           echo "Executing tests with tag: $TAG_EXPRESSION"
+          echo "BrowserStack build name: $BS_BUILD_NAME"
 
           npm run test:android:browserstack -- \
-            --cucumberOpts.tags="$TAG_EXPRESSION"
+            --cucumberOpts.tags="$TAG_EXPRESSION" \
+            --bsBuildName="$BS_BUILD_NAME"
 
       - name: Upload HTML Test Report
         if: always()
