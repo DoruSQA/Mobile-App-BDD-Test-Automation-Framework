@@ -42,7 +42,7 @@ class MobileGestures {
         ]);
     } 
 	
-	// Swipe up
+	// Swipe up  
 	static async swipeUp() {
     const { width, height } = await browser.getWindowSize();
 
