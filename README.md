@@ -88,6 +88,7 @@ The framework is organized into dedicated components, each with a clear responsi
 
 -->
 
+<a id="prerequisites"></a>
 ## ⚙️ Prerequisites
 
 Before running the automation tests, ensure the following software and tools are installed and configured.
