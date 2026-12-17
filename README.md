@@ -16,7 +16,8 @@
 - [Overview](#overview)
 - [Tech Stack](#tech-stack)
 - [Framework Features](#framework-features)
-- [Framework Architecture](#framework-architecture)
+- [Prerequisites](#prerequisites)
+<!--- [Framework Architecture](#framework-architecture)-->
 - [Test Execution](#test-execution)
 - [Reports and Execution Output](#reports-and-execution-output)
 - [Conclusion](#conclusion)
@@ -68,6 +69,7 @@ A short <a href="https://dorusqa.github.io/assets/mobile-ui.mp4">▶️demo</a> 
 
 ---
 
+<!--
 ## 🏗️ Framework Architecture
 
 The framework is organized into dedicated components, each with a clear responsibility to improve maintainability, reusability, and separation of concerns.
@@ -85,11 +87,60 @@ The framework is organized into dedicated components, each with a clear responsi
 
 ---
 
+-->
+
+## ⚙️ Prerequisites
+
+Before running the automation tests, ensure the following software and tools are installed and configured.
+
+### Required Tools
+
+| Tool | Requirement |
+|---|---|
+| Node.js | LTS version |
+| npm | Included with Node.js |
+| Java JDK | Required for Android tooling |
+| Android Studio | Android SDK and Emulator |
+| Android SDK Platform-Tools | ADB (Android Debug Bridge) |
+| Appium Server | Version 3.x |
+| Appium UiAutomator2 Driver | Android automation driver |
+
+### Local Android Execution
+
+For local test execution, the following components must also be configured:
+
+- Android SDK environment variables (`ANDROID_HOME`).
+- Java environment variable (`JAVA_HOME`).
+- An Android Emulator or a connected Android device with USB Debugging enabled.
+- Appium Server and the UiAutomator2 driver properly installed.
+
+### BrowserStack Cloud Execution
+
+For remote execution, a BrowserStack account and the following credentials are required:
+
+- BrowserStack Username
+- BrowserStack Access Key
+- BrowserStack App ID (uploaded Android application)
+
+### Environment Configuration
+
+Create a `.env` file in the project root directory and configure the following variables:
+
+```env
+BROWSERSTACK_USERNAME=your_username
+BROWSERSTACK_ACCESS_KEY=your_access_key
+BROWSERSTACK_APP_ID=bs://your_app_id
+```
+
+**Note:** Replace the placeholder values with your own BrowserStack credentials and uploaded application ID.
+
+---
+
 ## Test Execution
 
 ### 📱 Local Execution – Android Emulator
 
-Make sure the **Android Emulator** and **Appium Server** are properly configured and running before executing the tests.
+Make sure the **Android Emulator** and **Appium Server** are running before executing the tests.
 
 ```bash
 # Run all tests
