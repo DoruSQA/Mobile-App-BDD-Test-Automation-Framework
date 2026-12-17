@@ -17,7 +17,6 @@
 - [Tech Stack](#tech-stack)
 - [Framework Features](#framework-features)
 - [Prerequisites](#prerequisites)
-<!--- [Framework Architecture](#framework-architecture)-->
 - [Test Execution](#test-execution)
 - [Reports and Execution Output](#reports-and-execution-output)
 - [Conclusion](#conclusion)
