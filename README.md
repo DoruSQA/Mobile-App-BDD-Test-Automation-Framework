@@ -16,7 +16,7 @@
 - [Overview](#overview)
 - [Tech Stack](#tech-stack)
 - [Framework Features](#framework-features)
-- [Prerequisites](#prerequisites)
+- [Prerequisites](#prerequisites) 
 - [Test Execution](#test-execution)
 - [Reports and Execution Output](#reports-and-execution-output)
 - [Conclusion](#conclusion)
